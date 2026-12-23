@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080a0e">
+<title>HM ELECTRIC SHOP</title>
+<style>
+:root{--bg:#080a0e;--panel:#11151d;--card:#171c25;--gold:#f5bd45;--gold2:#ffdc83;--text:#f5f5f5;--muted:#9299a6;--border:#292e38;--danger:#ef5350}
+body.light{--bg:#f4f5f7;--panel:#fff;--card:#fff;--text:#17191e;--muted:#707783;--border:#e0e2e7}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:85px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ffdf86,#c78312);color:#111;font-size:23px;font-weight:900}
+.brand h2{font-size:17px;color:var(--gold)}.brand small{font-size:10px;color:var(--muted)}.header-actions{display:flex;gap:8px}.icon-btn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:10px}
+main{max-width:1100px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(120deg,#201809,#11151d 65%,#30200a);border:1px solid #70501e;border-radius:20px;padding:27px 20px;margin-bottom:22px;position:relative;overflow:hidden}
+.hero:after{content:"⚡";position:absolute;right:20px;top:20px;font-size:100px;color:#f5bd4518}.hero h1{font-size:29px;line-height:1.2;color:var(--gold2);max-width:260px}.hero p{color:#c3b99f;margin:12px 0 18px;font-size:13px}
+.gold-btn{background:linear-gradient(120deg,#ffe18b,#d99520);color:#171006;border:0;border-radius:10px;padding:12px 17px;font-weight:bold}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:22px 0 13px}.section-head h3{font-size:18px}.muted{color:var(--muted);font-size:12px}
+.search{width:100%;padding:14px;border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:12px;margin-bottom:14px}
+.categories{display:flex;gap:9px;overflow-x:auto;padding-bottom:8px}.chip{white-space:nowrap;border:1px solid var(--border);background:var(--panel);color:var(--text);padding:10px 14px;border-radius:30px;font-size:12px}.chip.active{background:var(--gold);color:#171006;border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:var(--card);border:1px solid var(--border);border-radius:15px;overflow:hidden}.product img{width:100%;height:145px;object-fit:cover;background:#252a33}
+.product-info{padding:12px}.product-info h4{font-size:14px;margin-bottom:7px}.price{color:var(--gold);font-weight:bold;font-size:16px}.product-info .muted{margin:7px 0}
+.product-actions{display:flex;gap:7px;margin-top:10px}.product-actions button{flex:1;padding:9px 5px;border-radius:8px;border:0;font-size:11px;font-weight:bold}.add{background:var(--gold);color:#171006}.buy{background:var(--panel);border:1px solid var(--gold)!important;color:var(--gold)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:var(--panel);border-top:1px solid var(--border);padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
+.nav-btn{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav-btn span{font-size:20px}.nav-btn.active{color:var(--gold)}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:16px;margin-bottom:14px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.field{width:100%;padding:12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin:7px 0 13px}label{font-size:12px;color:var(--muted)}
+.full{width:100%;padding:13px;border-radius:10px;border:0;background:var(--gold);color:#171006;font-weight:bold}.danger{background:var(--danger);color:white}
+.cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding:12px 0}.cart-item img{width:65px;height:65px;object-fit:cover;border-radius:9px}.qty{display:flex;align-items:center;gap:10px;margin-top:8px}.qty button{padding:4px 10px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:6px}
+.empty{text-align:center;color:var(--muted);padding:35px 10px}footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}.notice{padding:11px;border-radius:9px;background:#f5bd4518;color:var(--gold2);font-size:12px;margin:10px 0}
+.order-card{border:1px solid var(--border);border-radius:12px;padding:13px;margin:10px 0}.order-card p{margin:6px 0;font-size:13px;overflow-wrap:anywhere}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.product img{height:175px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">HM</div><div><h2>HM ELECTRIC</h2><small>POWERING YOUR EVERYDAY LIFE</small></div></div>
+ <div class="header-actions"><button class="icon-btn" onclick="toggleTheme()">☼</button><button class="icon-btn" onclick="go('cart')">🛒 <b id="cartCount">0</b></button></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><h1>Power Your Home With Quality.</h1><p>Discover electrical products for your everyday needs.</p><button class="gold-btn" onclick="go('categories')">SHOP NOW →</button></div>
+ <input class="search" id="homeSearch" placeholder="🔍 Search electrical products..." oninput="searchProducts(this.value)">
+ <div class="section-head"><h3>Shop Categories</h3></div><div class="categories" id="homeCategories"></div>
+ <div class="section-head"><h3>Featured Products</h3><span class="muted">Our collection</span></div><div class="products" id="homeProducts"></div>
+</section>
+<section id="categories" class="page"><div class="section-head"><h3>All Categories</h3></div><div class="categories" id="categoryFilters"></div><div class="section-head"><h3>Products</h3></div><div class="products" id="categoryProducts"></div></section>
+<section id="cart" class="page"><div class="section-head"><h3>🛒 My Shopping Cart</h3></div><div class="panel" id="cartItems"></div><div class="panel"><div class="row"><span>Subtotal</span><b id="subtotal">৳0</b></div><div class="row" style="margin-top:12px"><span>Delivery</span><b>৳60</b></div><hr style="border-color:var(--border);margin:14px 0"><div class="row"><b>Total</b><b class="price" id="total">৳0</b></div><button class="full" style="margin-top:15px" onclick="go('checkout')">PROCEED TO CHECKOUT</button></div></section>
+<section id="checkout" class="page"><div class="section-head"><h3>Checkout</h3></div><div class="panel"><form id="checkoutForm">
+ <label>Customer Name</label><input class="field" id="customerName" required placeholder="Your full name">
+ <label>Mobile Number</label><input class="field" id="customerPhone" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX">
+ <label>Delivery Address</label><textarea class="field" id="customerAddress" required placeholder="Your full address"></textarea>
+ <label>Payment Method</label><select class="field" id="payment"><option>Cash on Delivery</option><option>bKash</option><option>Nagad</option></select>
+ <p class="muted" style="margin-bottom:14px">bKash/Nagad selection is a payment preference only. Online payment is not connected.</p><button class="full" id="placeOrderBtn">PLACE ORDER</button>
+ </form></div></section>
+<section id="orders" class="page"><div class="section-head"><h3>📦 My Orders</h3></div><div class="notice">Order confirmation is saved on this device. For order support, contact the shop with your order number.</div><div id="orderList"></div></section>
+<section id="account" class="page">
+ <div class="panel" style="text-align:center;padding:28px"><div class="logo" style="margin:auto;width:65px;height:65px;font-size:30px">HM</div><h2 style="margin:13px">HM ELECTRIC SHOP</h2><p class="muted">POWERING YOUR EVERYDAY LIFE</p></div>
+ <div class="panel"><button class="full" onclick="go('orders')">MY ORDERS</button><button class="full" style="margin-top:10px;background:var(--card);color:var(--gold);border:1px solid var(--gold)" onclick="go('admin')">ADMIN PANEL</button></div>
+</section>
+<section id="admin" class="page">
+ <div class="section-head"><h3>⚙ Admin Dashboard</h3><span class="muted" id="adminState">Signed out</span></div>
+ <div class="panel" id="adminLoginPanel"><h3>Admin Login</h3><p class="muted" style="margin:8px 0 12px">Use the Supabase Auth email and password for your registered admin account.</p>
+ <label>Admin Email</label><input class="field" id="adminEmail" type="email" autocomplete="username" placeholder="Admin email">
+ <label>Password</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" placeholder="Admin password">
+ <button class="full" onclick="adminLogin()">SECURE ADMIN LOGIN</button><p id="adminLoginMsg" class="muted" style="margin-top:10px"></p></div>
+ <div id="adminContent" style="display:none">
+  <div class="panel"><h3>Add New Product (saved on this device only)</h3><br><label>Product Name</label><input class="field" id="newName" placeholder="Product name"><label>Price (৳)</label><input class="field" id="newPrice" type="number" min="1" placeholder="Price"><label>Category</label><select class="field" id="newCategory"><option>Lights</option><option>Fans</option><option>Switches</option><option>Cables</option><option>Breakers</option><option>Tools</option><option>Other</option></select><label>Image URL</label><input class="field" id="newImage" placeholder="https://..."><button class="full" onclick="addProduct()">ADD PRODUCT</button></div>
+  <div class="panel"><h3>Manage Products</h3><div id="adminProducts"></div></div>
+  <div class="panel"><div class="row"><h3>Cloud Orders</h3><button class="chip" onclick="loadCloudOrders()">↻ Refresh</button></div><div id="adminOrders"><p class="muted">Loading orders...</p></div></div>
+  <button class="full danger" onclick="adminLogout()">LOG OUT ADMIN</button>
+ </div>
+ <button class="full" style="margin-top:10px;background:var(--card);color:var(--gold);border:1px solid var(--gold)" onclick="go('account')">BACK TO ACCOUNT</button>
+</section>
+<footer>© 2026 HM ELECTRIC SHOP. All Rights Reserved.</footer>
+</main>
+<nav class="bottom-nav">
+ <button class="nav-btn active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button><button class="nav-btn" data-page="categories" onclick="go('categories')"><span>▦</span>Categories</button><button class="nav-btn" data-page="cart" onclick="go('cart')"><span>🛒</span>Cart</button><button class="nav-btn" data-page="orders" onclick="go('orders')"><span>📦</span>Orders</button><button class="nav-btn" data-page="account" onclick="go('account')"><span>♙</span>Account</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Supabase publishable key is designed for browser use. Never put a service_role/secret key here. */
+const SUPABASE_URL = "https://brgrqbtylxaothhfsnnq.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jJJOC-8noU-PmBa14e7FtQ_NgA8QaP9";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const categories=["All","Lights","Fans","Switches","Cables","Breakers","Tools","Other"];
+const sampleProducts=[
+{id:1,name:"LED Bulb 12W",price:180,category:"Lights",image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500"},
+{id:2,name:"Ceiling Fan",price:1850,category:"Fans",image:"https://images.unsplash.com/photo-1631545806609-5e7c8a6b7e0c?w=500"},
+{id:3,name:"Wall Switch",price:120,category:"Switches",image:"https://images.unsplash.com/photo-1558008258-3256797b43f3?w=500"},
+{id:4,name:"Electric Cable",price:650,category:"Cables",image:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500"},
+{id:5,name:"Circuit Breaker",price:450,category:"Breakers",image:"https://images.unsplash.com/photo-1621905251918-48416bd8575a?w=500"},
+{id:6,name:"Electric Tool Kit",price:950,category:"Tools",image:"https://images.unsplash.com/photo-1581147036324-c1c89c2c8a69?w=500"}];
+let products=JSON.parse(localStorage.getItem("hm_products")||"null")||sampleProducts;
+let cart=JSON.parse(localStorage.getItem("hm_cart")||"{}");
+let orders=JSON.parse(localStorage.getItem("hm_orders")||"[]");
+let selectedCategory="All",adminUser=null;
+
+function save(){localStorage.setItem("hm_products",JSON.stringify(products));localStorage.setItem("hm_cart",JSON.stringify(cart));localStorage.setItem("hm_orders",JSON.stringify(orders))}
+function money(n){return "৳"+Number(n).toLocaleString("en-BD")}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function go(page){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(page).classList.add("active");document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.page===page));if(page==="cart")renderCart();if(page==="orders")renderOrders();if(page==="admin"&&adminUser)renderAdmin();window.scrollTo(0,0)}
+function productCard(p){return `<article class="product"><img src="${safe(p.image)}" alt="${safe(p.name)}" onerror="this.src='https://placehold.co/500x350/171c25/f5bd45?text=HM+ELECTRIC'"><div class="product-info"><h4>${safe(p.name)}</h4><div class="price">${money(p.price)}</div><p class="muted">${safe(p.category)}</p><div class="product-actions"><button class="add" onclick="addCart(${p.id})">ADD +</button><button class="buy" onclick="addCart(${p.id});go('cart')">BUY NOW</button></div></div></article>`}
+function renderProducts(list,id){document.getElementById(id).innerHTML=list.length?list.map(productCard).join(""):'<div class="empty">No products found.</div>'}
+function renderCategories(){const h=categories.map(c=>`<button class="chip ${c===selectedCategory?'active':''}" onclick="filterCategory('${c}')">${c}</button>`).join("");document.getElementById("homeCategories").innerHTML=h;document.getElementById("categoryFilters").innerHTML=h}
+function filterCategory(c){selectedCategory=c;renderCategories();renderProducts(c==="All"?products:products.filter(p=>p.category===c),"categoryProducts");go("categories")}
+function searchProducts(q){renderProducts(products.filter(p=>p.name.toLowerCase().includes(q.toLowerCase())||p.category.toLowerCase().includes(q.toLowerCase())),"homeProducts")}
+function addCart(id){cart[id]=(cart[id]||0)+1;save();updateCount();alert("Product added to cart!")}
+function updateCount(){document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0),sub=0;document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{const p=products.find(x=>x.id==id);if(!p)return "";sub+=p.price*q;return `<div class="cart-item"><img src="${safe(p.image)}"><div style="flex:1"><b>${safe(p.name)}</b><p class="price">${money(p.price*q)}</p><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${q}<button onclick="changeQty(${id},1)">+</button></div></div></div>`}).join(""):'<div class="empty">Your cart is empty 🛒</div>';document.getElementById("subtotal").textContent=money(sub);document.getElementById("total").textContent=money(sub+(sub?60:0))}
+function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];save();updateCount();renderCart()}
+document.getElementById("checkoutForm").addEventListener("submit",async e=>{
+ e.preventDefault();const entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert("Your cart is empty.");return}
+ const items=entries.map(([id,q])=>{const p=products.find(x=>x.id==id);return p?{product_id:Number(id),name:p.name,price:Number(p.price),qty:Number(q)}:null}).filter(Boolean);
+ const subtotal=items.reduce((s,p)=>s+p.price*p.qty,0);if(!items.length){alert("Your cart has no valid products.");return}
+ const btn=document.getElementById("placeOrderBtn");btn.disabled=true;btn.textContent="PLACING ORDER...";
+ const orderCode="HM"+Date.now().toString().slice(-9);
+ const payload={order_code:orderCode,customer_name:document.getElementById("customerName").value.trim(),phone:document.getElementById("customerPhone").value.trim(),address:document.getElementById("customerAddress").value.trim(),payment_method:document.getElementById("payment").value,items,subtotal,delivery_fee:60,total:subtotal+60,status:"Pending"};
+ try{
+  const {error}=await db.from("hm_orders").insert(payload);if(error)throw error;
+  orders.unshift({id:orderCode,name:payload.customer_name,phone:payload.phone,address:payload.address,payment:payload.payment_method,items,total:payload.total,status:"Pending",date:new Date().toLocaleString()});cart={};save();updateCount();e.target.reset();alert("Order placed successfully! Your order number: "+orderCode);go("orders");
+ }catch(err){console.error(err);alert("Order could not be submitted. Please check internet/database settings and try again. Details: "+(err.message||"Unknown error"))}
+ finally{btn.disabled=false;btn.textContent="PLACE ORDER"}
+});
+function renderOrders(){document.getElementById("orderList").innerHTML=orders.length?orders.map(o=>`<div class="panel"><div class="row"><b>Order #${safe(o.id)}</b><span class="price">${safe(o.status)}</span></div><p class="muted" style="margin:8px 0">${safe(o.date)}</p><p>${(o.items||[]).map(i=>safe(i.name)+" × "+i.qty).join("<br>")}</p><div class="row" style="margin-top:12px"><b>Total</b><b class="price">${money(o.total)}</b></div></div>`).join(""):'<div class="empty">No orders on this device yet.</div>'}
+async function adminLogin(){
+ const email=document.getElementById("adminEmail").value.trim(),password=document.getElementById("adminPassword").value;
+ const msg=document.getElementById("adminLoginMsg");msg.textContent="Signing in...";
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;
+  const {data:admin,error:adminError}=await db.from("hm_admins").select("user_id").eq("user_id",data.user.id).maybeSingle();
+  if(adminError||!admin){await db.auth.signOut();throw new Error("This account is not registered as an HM admin. Check the admin UUID setup.");}
+  adminUser=data.user;document.getElementById("adminLoginPanel").style.display="none";document.getElementById("adminContent").style.display="block";document.getElementById("adminState").textContent="Signed in";msg.textContent="";await renderAdmin();
+ }catch(err){msg.textContent=err.message||"Login failed."}
+}
+async function adminLogout(){await db.auth.signOut();adminUser=null;document.getElementById("adminLoginPanel").style.display="block";document.getElementById("adminContent").style.display="none";document.getElementById("adminState").textContent="Signed out";document.getElementById("adminPassword").value=""}
+function addProduct(){const name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value);if(!name||price<=0){alert("Enter valid product name and price.");return}products.unshift({id:Date.now(),name,price,category:document.getElementById("newCategory").value,image:document.getElementById("newImage").value.trim()||"https://placehold.co/500x350/171c25/f5bd45?text=HM+ELECTRIC"});save();renderAdmin();renderProducts(products,"homeProducts");document.getElementById("newName").value="";document.getElementById("newPrice").value="";document.getElementById("newImage").value="";alert("Product added on this device.")}
+function deleteProduct(id){if(confirm("Delete this product?")){products=products.filter(p=>p.id!==id);delete cart[id];save();renderAdmin();updateCount()}}
+async function renderAdmin(){if(!adminUser)return;document.getElementById("adminProducts").innerHTML=products.map(p=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--border)"><span>${safe(p.name)} — ${money(p.price)}</span><button class="chip" onclick="deleteProduct(${p.id})">Delete</button></div>`).join("");await loadCloudOrders()}
+async function loadCloudOrders(){
+ if(!adminUser)return;const box=document.getElementById("adminOrders");box.innerHTML='<p class="muted">Loading cloud orders...</p>';
+ const {data,error}=await db.from("hm_orders").select("*").order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load orders: "+error.message;return}
+ if(!data.length){box.innerHTML='<div class="empty">No cloud orders yet.</div>';return}
+ box.innerHTML=data.map(o=>`<div class="order-card"><div class="row"><b>${safe(o.order_code||("#"+o.id))}</b><b class="price">${money(o.total)}</b></div><p><b>${safe(o.customer_name)}</b> · ${safe(o.phone)}</p><p>${safe(o.address)}</p><p>Payment: ${safe(o.payment_method)} · ${new Date(o.created_at).toLocaleString()}</p><p>Items: ${(o.items||[]).map(i=>safe(i.name)+" × "+Number(i.qty)).join(", ")}</p><label>Order Status</label><select class="field" onchange="setCloudStatus(${o.id},this.value)">${["Pending","Confirmed","Processing","Shipped","Delivered","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")
+}
+async function setCloudStatus(id,status){const {error}=await db.from("hm_orders").update({status}).eq("id",id);if(error){alert("Status update failed: "+error.message);return}alert("Order status updated.");await loadCloudOrders()}
+function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("hm_theme",document.body.classList.contains("light")?"light":"dark")}
+if(localStorage.getItem("hm_theme")==="light")document.body.classList.add("light");
+renderCategories();renderProducts(products,"homeProducts");renderProducts(products,"categoryProducts");updateCount();
+</script>
+</body>
+</html>
